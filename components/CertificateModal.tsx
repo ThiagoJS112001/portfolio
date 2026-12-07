@@ -10,7 +10,7 @@ interface CertificateModalProps {
   certificate: {
     title: string
     issuer: string
-    date: string
+    date?: string
     expiration?: string
     category: string
     imageUrl: string
@@ -117,9 +117,11 @@ export default function CertificateModal({
                     🖼️ {currentIndex + 1}/{allMedia.length}
                   </span>
                 )}
-                <span className="text-xs text-text-secondary">
-                  Emitida em {certificate.date}
-                </span>
+                {certificate.date && (
+                  <span className="text-xs text-text-secondary">
+                    Emitida em {certificate.date}
+                  </span>
+                )}
                 {certificate.expiration && (
                   <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
                     Expira em {certificate.expiration}

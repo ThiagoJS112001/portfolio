@@ -10,7 +10,7 @@ type Category = 'Cloud' | 'Idiomas' | 'APEX' | 'Geral'
 interface Certification {
   title: string
   issuer: string
-  date: string
+  date?: string
   expiration?: string
   category: Category
   highlight?: boolean
@@ -59,6 +59,12 @@ const certifications: Certification[] = [
     highlight: true,
     imageUrl: '/images/certifications/Oracle Foundations Associate.jpg',
     fileType: 'image',
+  },
+  {
+    title: 'Oracle APEX Foundations',
+    issuer: 'Oracle',
+    category: 'APEX',
+    imageUrl: '/images/certifications/oracle-apex-foundations.png',
   },
   {
     title: 'EF SET English Certificate 62/100 (C1 Advanced)',
@@ -186,22 +192,26 @@ export default function Certifications() {
                 </div>
 
                 <div className="flex items-center justify-between text-text-light text-sm pt-3 border-t border-border">
-                  <div className="flex items-center">
-                    <svg
-                      className="w-4 h-4 mr-1.5 flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      />
-                    </svg>
-                    <span>Emitida em {cert.date}</span>
-                  </div>
+                  {cert.date ? (
+                    <div className="flex items-center">
+                      <svg
+                        className="w-4 h-4 mr-1.5 flex-shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      <span>Emitida em {cert.date}</span>
+                    </div>
+                  ) : (
+                    <span>Ver comprovante</span>
+                  )}
                   <svg
                     className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity"
                     fill="none"
