@@ -1,8 +1,7 @@
 export default function About() {
   const stats = [
     { number: '4+', label: 'Anos de Experiência' },
-    { number: '50+', label: 'Projetos Entregues' },
-    { number: '100%', label: 'Dedicação' },
+    { number: '20+', label: 'Aplicações APEX desenvolvidas na Easy Process EHS-S' },
   ]
 
   const skills = [
@@ -59,7 +58,7 @@ export default function About() {
 
             {/* Stats em linha, mais editorial */}
             <div
-              className="grid grid-cols-3 gap-8 mt-16 pt-10 border-t border-border"
+              className="grid grid-cols-2 gap-8 mt-16 pt-10 border-t border-border"
             >
               {stats.map((stat, index) => (
                 <div key={index}>

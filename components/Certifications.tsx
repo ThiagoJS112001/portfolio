@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
 
 const CertificateModal = dynamic(() => import('./CertificateModal'))
 
@@ -14,6 +15,7 @@ interface Certification {
   expiration?: string
   category: Category
   highlight?: boolean
+  showBadge?: boolean
   imageUrl: string
   fileType?: 'image' | 'pdf'
   additionalImages?: string[]
@@ -64,6 +66,7 @@ const certifications: Certification[] = [
     title: 'Oracle APEX Foundations',
     issuer: 'Oracle',
     category: 'APEX',
+    showBadge: true,
     imageUrl: '/images/certifications/oracle-apex-foundations.png',
   },
   {
@@ -158,11 +161,17 @@ export default function Certifications() {
                 )}
 
                 <div className="flex items-start justify-between mb-4">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${style.gradient} flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    {style.icon}
-                  </div>
+                  {cert.showBadge ? (
+                    <div className="relative h-16 w-16 overflow-hidden rounded-full bg-white">
+                      <Image src={cert.imageUrl} alt="" width={552} height={276} className="absolute left-1/2 top-1/2 w-[250%] max-w-none -translate-x-1/2 -translate-y-[45%]" />
+                    </div>
+                  ) : (
+                    <div
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${style.gradient} flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform duration-300`}
+                    >
+                      {style.icon}
+                    </div>
+                  )}
                   <span
                     className={`text-xs font-semibold px-3 py-1 rounded-full border ${style.badge}`}
                   >
