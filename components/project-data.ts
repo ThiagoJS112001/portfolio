@@ -34,6 +34,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'report-service',
+    title: 'Ferramenta de extração de dados',
+    category: 'Dados e relatórios',
+    description: 'A equipe solicita relatórios de módulos como Kaizen, GPRO e Auditoria 5S e recebe os dados do Oracle em planilhas Excel prontas para análise.',
+    technologies: ['Python', 'FastAPI', 'Oracle Database', 'SQLAlchemy', 'XlsxWriter', 'Amazon S3', 'Docker'],
+    context: 'As equipes precisam cruzar dados de diferentes módulos e consultar registros fora do sistema. Cada relatório exige filtros e uma organização de dados próprios, e algumas extrações envolvem grandes volumes de registros.',
+    solution: 'O Report Service é uma API que recebe os filtros enviados pelo sistema, consulta o Oracle e gera o Excel em segundo plano. Quando o arquivo fica pronto, o serviço o envia ao Amazon S3 e avisa a aplicação que solicitou o relatório.',
+    deliverables: [
+      'Relatórios por processo, com filtros como empresa, unidade e período.',
+      'Planilhas Excel com abas e filtros nas colunas para facilitar a análise.',
+      'Leitura e escrita dos dados em lotes para reduzir o consumo de memória em extrações grandes.',
+      'Controle de quantos relatórios podem ser gerados ao mesmo tempo, com fila de espera para novas solicitações.',
+    ],
+    gallery: [],
+  },
+  {
     id: 'treinamento',
     title: 'Gestão de Treinamentos',
     category: 'Capacitação',
