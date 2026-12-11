@@ -16,7 +16,7 @@ export default function Experience() {
     {
       title: 'Desenvolvedor Oracle APEX',
       company: 'Easy Process EHS-S',
-      period: '2022 - Presente',
+      period: '07/2022 - Presente',
       description:
         'Desenvolvimento de aplicações empresariais utilizando Oracle APEX, criação de dashboards, relatórios e sistemas integrados. Responsável pela análise de requisitos, modelagem de dados e implementação de soluções.',
       achievements: [
